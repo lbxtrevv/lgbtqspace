@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto-play Video</title>
+  <style>
+    body { margin: 0; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    iframe { border: none; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+  </style>
+</head>
+<body>
+
+  <!-- 
+    autoplay=1  -> Attempts to play immediately
+    mute=1      -> REQUIRED for autoplay to work in Chrome/Firefox/Safari
+    controls=0  -> Hides YouTube controls (optional)
+    loop=1&playlist=VIDEO_ID -> Loops the video (optional)
+  -->
+  <iframe 
+    id="player"
+    width="640" 
+    height="360" 
+    src="https://www.youtube.com/embed/oHg5SJYRHA0?autoplay=1&mute=1&controls=0&loop=1&playlist=oHg5SJYRHA0"
+    title="Auto-play Video"
+    frameborder="0"
+    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    // Optional: Click anywhere on page to unmute (browsers require user interaction for audio)
+    document.body.addEventListener('click', () => {
+      const iframe = document.getElementById('player');
+      // Send postMessage to YouTube API to unmute
+      iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+    }, { once: true });
+  </script>
+
+</body>
+</html>
